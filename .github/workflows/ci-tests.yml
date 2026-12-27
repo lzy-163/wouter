@@ -25,7 +25,9 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Build packages
-        run: bun run build
+        run: |
+          (cd packages/wouter && ../../node_modules/.bin/rollup -c)
+          (cd packages/wouter-preact && ../../node_modules/.bin/rollup -c)
 
       - name: Run test
         run: bun run test -- --run --coverage
